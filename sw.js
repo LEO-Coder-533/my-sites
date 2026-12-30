@@ -1,6 +1,6 @@
 /* مواقعي — service worker */
 var CACHE_PREFIX = 'my-sites-';
-var CACHE = CACHE_PREFIX + 'v3';
+var CACHE = CACHE_PREFIX + 'v4';
 var ASSETS = [
   './',
   './index.html',
@@ -32,6 +32,10 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+var ASSET_URLS = new Set(ASSETS.map(function (asset) {
+  return new URL(asset, self.location.href).href;
+}));
+
 self.addEventListener('fetch', function (event) {
   var request = event.request;
   if (request.method !== 'GET') return;
@@ -44,6 +48,9 @@ self.addEventListener('fetch', function (event) {
     event.respondWith(networkFirst(request));
     return;
   }
+
+  if (!ASSET_URLS.has(url.href)) return;
+
   event.respondWith(staleWhileRevalidate(request));
 });
 
