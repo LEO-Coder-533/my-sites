@@ -54,10 +54,14 @@
     hideInstallUI();
   });
 
+  function handleDisplayMode(event) {
+    if (event.matches) hideInstallUI();
+  }
+
   var mq = window.matchMedia('(display-mode: standalone)');
   if (mq.addEventListener) {
-    mq.addEventListener('change', function (event) {
-      if (event.matches) hideInstallUI();
-    });
+    mq.addEventListener('change', handleDisplayMode);
+  } else if (mq.addListener) {
+    mq.addListener(handleDisplayMode);
   }
 })();
