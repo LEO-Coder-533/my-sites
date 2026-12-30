@@ -35,7 +35,6 @@ section h2{font-size:14px;font-weight:700;color:var(--muted);margin:30px 0 10px}
   padding:12px 14px;text-decoration:none;color:inherit;
   transition:border-color .15s ease,transform .12s ease;
 }
-.card:hover{border-color:#c6c6cd}
 .card:active{transform:scale(.995)}
 .tile{
   flex:0 0 44px;width:44px;height:44px;border-radius:11px;background:var(--c,#333);
