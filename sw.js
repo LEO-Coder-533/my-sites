@@ -1,6 +1,6 @@
 /* مواقعي — service worker */
 var CACHE_PREFIX = 'my-sites-';
-var CACHE = CACHE_PREFIX + 'v2';
+var CACHE = CACHE_PREFIX + 'v3';
 var ASSETS = [
   './',
   './index.html',
